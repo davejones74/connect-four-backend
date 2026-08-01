@@ -1,0 +1,76 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'org.springframework.boot' version '4.1.0'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.github.davejones74'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(26)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'com.h2database:h2'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+application {
+    mainClass = 'com.github.davejones74.connect4.Connect4BackendApplication'
+}
+
+springBoot {
+    mainClass = 'com.github.davejones74.connect4.Connect4BackendApplication'
+}
+
+def serverPort = '8080'
+
+tasks.register('stopTomcat') {
+    group = 'application'
+    description = 'Stops the Spring Boot application (Tomcat) listening on port ' + serverPort + '.'
+    doLast {
+        def isWindows = System.getProperty('os.name').toLowerCase().contains('win')
+        def pid = findPidOnPort(serverPort, isWindows)
+        if (pid) {
+            println "Stopping process ${pid} listening on port ${serverPort}..."
+            if (isWindows) {
+                ['taskkill', '/PID', pid, '/F'].execute().waitFor()
+            } else {
+                ['kill', pid].execute().waitFor()
+            }
+            println 'Tomcat stopped.'
+        } else {
+            println "No process listening on port ${serverPort} - nothing to stop."
+        }
+    }
+}
+
+def findPidOnPort(String port, boolean isWindows) {
+    if (isWindows) {
+        def output = ['cmd', '/c', "netstat -ano | findstr :${port} | findstr LISTENING"].execute().text
+        def lines = output.readLines()
+        return lines ? lines.last().tokenize().last() : null
+    } else {
+        def output = ['sh', '-c', "lsof -ti tcp:${port} -sTCP:LISTEN"].execute().text
+        def pid = output.trim()
+        return pid ?: null
+    }
+}
