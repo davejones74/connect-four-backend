@@ -1,5 +1,5 @@
-# Use an official OpenJDK runtime as a parent image
-FROM openjdk:26-jdk-slim
+# Use an Eclipse Temurin OpenJDK runtime as a parent image
+FROM eclipse-temurin:26-jre-ubi10-minimal
 
 # Set the working directory in the container to /app
 WORKDIR /app
