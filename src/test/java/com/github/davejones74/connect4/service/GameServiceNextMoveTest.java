@@ -42,7 +42,8 @@ class GameServiceNextMoveTest {
                 PlayerType.HUMAN,
                 null,
                 (short) 1,
-                null));
+                null,
+                GameStatus.IN_PROGRESS));
         gameBoardService.createBoard(game.id(), new GameBoardRequest(GameBoard.EMPTY_BOARD));
 
         NextMoveResponse result = gameService.nextMove(game.id());
@@ -73,7 +74,8 @@ class GameServiceNextMoveTest {
                 PlayerType.AI,
                 AiLevel.A5,
                 (short) 2,
-                null));
+                null,
+                GameStatus.IN_PROGRESS));
         gameBoardService.createBoard(game.id(), new GameBoardRequest(board));
 
         NextMoveResponse result = gameService.nextMove(game.id());
@@ -95,7 +97,8 @@ class GameServiceNextMoveTest {
                 PlayerType.AI,
                 AiLevel.A5,
                 (short) 1,
-                null));
+                null,
+                GameStatus.IN_PROGRESS));
         gameBoardService.createBoard(game.id(), new GameBoardRequest(GameBoard.EMPTY_BOARD));
 
         assertThrows(BadRequestException.class, () -> gameService.nextMove(game.id()));

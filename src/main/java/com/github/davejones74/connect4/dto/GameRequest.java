@@ -1,6 +1,7 @@
 package com.github.davejones74.connect4.dto;
 
 import com.github.davejones74.connect4.entity.enums.AiLevel;
+import com.github.davejones74.connect4.entity.enums.GameStatus;
 import com.github.davejones74.connect4.entity.enums.GameType;
 import com.github.davejones74.connect4.entity.enums.PlayerType;
 import jakarta.validation.constraints.Max;
@@ -37,6 +38,8 @@ public record GameRequest(
 
         @Min(value = 0, message = "winner must be 0, 1 or 2")
         @Max(value = 2, message = "winner must be 0, 1 or 2")
-        Short winner
+        Short winner,
+
+        GameStatus status
 ) {
 }

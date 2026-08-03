@@ -195,6 +195,9 @@ public class GameService {
         game.setPlayer2AiLevel(request.player2AiLevel());
         game.setCurrentTurn(request.currentTurn() != null ? request.currentTurn() : (short) 1);
         game.setWinner(request.winner());
+        if (request.status() != null) {
+            game.setStatus(request.status());
+        }
     }
 
     private GameResponse toResponse(Game game) {
