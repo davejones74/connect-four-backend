@@ -138,17 +138,17 @@ When a player's type is `AI` the matching `playerNAiLevel` (`A1`-`A10`) is requi
 The AI player (`POST /api/games/{id}/next-move`) runs a minimax engine with alpha-beta pruning, iterative deepening (searching progressively deeper within a time budget), an opening book for the first few moves, and an `A1`-`A10` difficulty scale:
 
 | Level | Max depth | Time budget | Mistake rate |
-| --- |-----------| --- | --- |
-| `A1` | 1         | 50 ms | 60% |
-| `A2` | 2         | 100 ms | 40% |
-| `A3` | 3         | 200 ms | 25% |
-| `A4` | 4         | 400 ms | 15% |
-| `A5` | 6         | 800 ms | 8% |
-| `A6` | 8         | 1.5 s | 4% |
-| `A7` | 10        | 2.5 s | 2% |
-| `A8` | 13        | 3.5 s | 1% |
-| `A9` | 16        | 4 s | 0.5% |
-| `A10` | 20        | 5 s | 0% |
+| --- | --- | --- | --- |
+| `A1` | 1 | 50 ms | 60% |
+| `A2` | 2 | 100 ms | 40% |
+| `A3` | 3 | 200 ms | 25% |
+| `A4` | 4 | 400 ms | 15% |
+| `A5` | 5 | 800 ms | 8% |
+| `A6` | 6 | 1.5 s | 4% |
+| `A7` | 7 | 2.5 s | 2% |
+| `A8` | 8 | 3.5 s | 1% |
+| `A9` | 9 | 4 s | 0.5% |
+| `A10` | 10 | 5 s | 0% |
 
 At every level the engine always takes an immediate winning move and always blocks an immediate opponent win; weaker levels simply search less deeply and, with their mistake rate, pick a random one of the top 3 candidate columns instead of the single best move. Higher levels search deeper (up to the time budget) and make no random mistakes.
 

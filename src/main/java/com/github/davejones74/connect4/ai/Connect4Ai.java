@@ -232,12 +232,12 @@ public class Connect4Ai {
             case A2 -> 2;
             case A3 -> 3;
             case A4 -> 4;
-            case A5 -> 6;
-            case A6 -> 8;
-            case A7 -> 10;
-            case A8 -> 13;
-            case A9 -> 16;
-            case A10 -> 20;
+            case A5 -> 5;
+            case A6 -> 6;
+            case A7 -> 7;
+            case A8 -> 8;
+            case A9 -> 9;
+            case A10 -> 10;
         };
     }
 
